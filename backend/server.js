@@ -136,12 +136,17 @@ export function createApp() {
   return { app, allowedOrigins };
 }
 
+// Vercel detects this file as the Express entry point and invokes the
+// exported app as a serverless function. Do not start a persistent listener
+// or background scheduler in the serverless environment.
+const { app, allowedOrigins } = createApp();
+export default app;
+
 const isMainModule =
   process.argv[1] &&
   import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop());
 
 if (isMainModule) {
-  const { app, allowedOrigins } = createApp();
   const server = http.createServer(app);
   const PORT = process.env.PORT || 5000;
 
