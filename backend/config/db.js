@@ -10,8 +10,12 @@ export const pool = mysql.createPool({
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "hemo_db",
-  allowPublicKeyRetrieval: true,
+
+  ssl: process.env.DB_HOST
+    ? { minVersion: "TLSv1.2" }
+    : undefined,
+
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 5,
   queueLimit: 0,
 });
